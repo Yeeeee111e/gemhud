@@ -1,0 +1,20 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-test/
+macos/build/
+release/
+
+# Local GemHUD runtime state, tokens, snapshots, and downloaded binaries
+.gemhud/
+.bin/
+.gemhud-*.txt
+
+# Archives & logs
+*.zip
+*.log
+*.tgz
+
+# OS metadata
+.DS_Store
+Thumbs.db

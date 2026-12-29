@@ -1,0 +1,26 @@
+---
+description: Delegate well-scoped multi-file tasks, tests, and docs to Gemini Desktop/Web via GemHUD to save Cursor quota.
+globs:
+alwaysApply: false
+---
+
+# GemHUD Offloading Protocol (Cursor)
+
+Use **GemHUD** when a task is well-bounded and context-heavy (batch refactors, unit test generation, cross-file analysis, documentation) while keeping architecture design, tricky debugging, and final review inside Cursor.
+
+## Workflow
+
+1. **Dispatch** (prefer `slim` for Gemini Desktop + Connected folders; `full` for Gemini Web):
+   ```bash
+   gemhud dispatch --root . --title "<title>" --prompt "<clear goal>" --files "a.ts,b.ts" --verify "npm test" --mode slim --risk write
+   ```
+2. **Hand off**: ask the user to press `Option+Space` in the GemHUD menu bar companion (or paste `@GemHUD pull #<task-id>`).
+3. **Wait & review**:
+   ```bash
+   gemhud wait <task-id>
+   gemhud diff <txId>
+   # Undo cleanly if needed:
+   gemhud rollback <txId>
+   ```
+
+Respect the sandbox: never commit `.gemhud/` and never disable workspace path checks.
